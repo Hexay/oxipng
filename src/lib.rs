@@ -226,6 +226,7 @@ pub fn optimize(input: &InFile, output: &OutFile, opts: &Options) -> Optimizatio
             let mut buffer = BufWriter::new(stdout());
             buffer
                 .write_all(&optimized_output)
+                .and_then(|()| buffer.flush())
                 .map_err(|e| PngError::WriteFailed("stdout".into(), e))?;
             info!("{savings}: stdout");
         }

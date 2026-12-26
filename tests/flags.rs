@@ -728,3 +728,14 @@ fn json_dry_run() {
     assert_eq!(result2["input"], path2);
     assert_eq!(result2["status"], "error");
 }
+
+#[test]
+#[cfg(target_os = "linux")]
+fn stdout_write_error() {
+    let status = Command::new(env!("CARGO_BIN_EXE_oxipng"))
+        .args(["--stdout", "tests/files/filter_1_for_palette_1.png"])
+        .stdout(std::fs::File::create("/dev/full").unwrap())
+        .status()
+        .expect("Failed to run executable");
+    assert!(!status.success());
+}
